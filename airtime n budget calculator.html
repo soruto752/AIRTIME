@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Airtime & Data Budget</title>
+
+    <style>
+      .budget-box {
+        border: 2px solid #4caf50;
+        padding: 15px;
+        max-width: 450px;
+        margin: 20px auto;
+        background-color: #f9fff9;
+        border-radius: 8px;
+      }
+      .good {
+        color: #2e7d32;
+        font-weight: bold;
+      }
+      .warning {
+        color: #d32f2f;
+        font-weight: bold;
+      }
+      ul {
+        list-style-type: none;
+        padding-left: 0;
+      }
+      li {
+        margin: 8px 0;
+        font-size: 1.1em;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>My Weekly Airtime & Data Budget</h1>
+    <div id="budgetDisplay"></div>
+
+    <script>
+      const weeklyAirtimeBudget = 2000; // NGN
+      const callCostPerMinute = 15; // NGN per minute
+      const minutesUsed = 45; // How many minutes of calls made
+      const weeklyDataBudgetMB = 1500; // MB
+      const dataUsedMB = 920; // MB used so far this week
+      const dataCostPerMB = 1.2; // NGN per MB (approx)
+
+      function calculateBudget() {
+        airtimeSpent = minutesUsed * callCostPerMinute;
+        dataRemainingMB = weeklyDataBudgetMB - dataUsedMB;
+        airtimeRemaining = weeklyAirtimeBudget - airtimeSpent;
+        extraDataCost = (dataUsedMB - weeklyDataBudgetMB) * dataCostPerMB;
+        totalMoneySpent =
+          airtimeSpent + (extraDataCost > 0 ? extraDataCost : 0);
+      }
+
+      function showBudgetSummary() {
+        let message =
+          '<div class="budget-box">' + "<h2>Your Weekly Summary</h2>";
+        ("<ul>");
+        "<li><strong>Airtime budget:</strong> NGN" +
+          weeklyAirtimeBudget +
+          "</li>" +
+          "<li><strong>Calls used:</strong> " +
+          minutesUsed +
+          " min &rarr; NGN" +
+          airtimeSpent +
+          "</li>" +
+          '<li><strong>Airtime left:</strong> <span class="' +
+          (airtimeRemaining >= 500 ? "good" : "warning") +
+          '">NGN' +
+          airtimeRemaining +
+          "</span></li>" +
+          // Data section
+          "<li><strong>Data budget:</strong> " +
+          weeklyDataBudgetMB +
+          " MB</li>" +
+          "<li><strong>Data used:</strong> " +
+          dataUsedMB +
+          " MB</li>" +
+          '<li><strong>Data remaining:</strong> <span class="' +
+          (dataRemainingMB >= 300 ? "good" : "warning") +
+          '">' +
+          dataRemainingMB +
+          " MB</span></li>";
+        // Only show extra data cost warning if data went over budget
+        if (extraDataCost > 0) {
+          message +=
+            "<li><strong>Extra data cost:</strong> " +
+            '<span class="warning">NGN' +
+            extraDataCost +
+            "</span></li>";
+        }
+        // Total and closing tags
+        message +=
+          "<li><strong>Total spent this week:</strong> NGN" +
+          totalMoneySpent +
+          "</li>" +
+          "</ul>" +
+          "<p><em>Tip: Try to stay under budget next week!</em></p>" +
+          "</div>";
+        // Display the message on the page
+        document.getElementById("budgetDisplay").innerHTML = message;
+      }
+      calculateBudget();
+      showBudgetSummary();
+    </script>
+  </body>
+</html>
